@@ -15,7 +15,7 @@ plot_ora_heatmap(
 )
 }
 \arguments{
-\item{ora_res}{result of function gsea()}
+\item{ora_res}{result of function ora()}
 
 \item{p.stat}{p-value that will be plotted}
 

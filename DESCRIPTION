@@ -1,7 +1,7 @@
 Package: NPATools
 Type: Package
 Title: Network and Pathway Analysis Tools
-Version: 1.2.1
+Version: 1.2.5
 Author: Ettore Mosca
 Maintainer: Ettore Mosca <ettore.mosca@itb.cnr.it>
 Description: Tools for the analysis of molecular networks and pathways.
@@ -9,8 +9,8 @@ License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE) 
-RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Suggests: knitr, devtools
-Imports: BiocParallel, brainGraph, circlize, ComplexHeatmap, DOSE, ggplot2, graphics, grDevices, igraph (>= 1.5.0), KEGGREST, Matrix, methods, openxlsx, pals, pracma, proxy, qvalue, reshape2, stats, spatstat.univar, utils
+Imports: BiocParallel, brainGraph, circlize, ComplexHeatmap, ggplot2, graphics, grDevices, igraph (>= 1.5.0), KEGGREST, Matrix, methods, openxlsx, pals, pracma, proxy, qvalue, reshape2, stats, spatstat.univar, utils
 Depends: R (>= 3.5.0)
+Config/roxygen2/version: 8.0.0

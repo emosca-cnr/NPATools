@@ -1,5 +1,5 @@
 #' Plot heatmap of ORA results for multiple runs
-#' @param ora_res result of function gsea()
+#' @param ora_res result of function ora()
 #' @param a alpha over FDR
 #' @param na_col color for FDR > a
 #' @param max_gs maximum number of gene sets that will be plotted
@@ -63,5 +63,7 @@ plot_ora_heatmap <- function(ora_res=NULL, p.stat="p_adj", a=0.25, na_col="khaki
   col_fun <- colorRamp2(seq(min(X_matrix, na.rm = T), min(max(X_matrix, na.rm=T), -log10(min.p)), length.out=5), brewer.purples(5))
   
   plot(Heatmap(X_matrix, col=col_fun, na_col = na_col, name=paste0("-log10(", p.stat, ")"), rect_gp = gpar(col = "black", lwd = 1), ...))
+  
+  return(X_matrix)
   
 }

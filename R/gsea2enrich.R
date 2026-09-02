@@ -5,7 +5,7 @@
 #' @param min_size minimum gene set size
 #' @param max_size maximum gene set size
 #' @param decreasing TRUE/FALSE vector that specifies whether to order each column of rl decreasingly or not; must be of length equal to `ncol(rl)`. If NULL, all #' @export
-#' @importClassesFrom DOSE gseaResult
+# #' @importClassesFrom DOSE gseaResult
 #' @importFrom qvalue qvalue
 #' @importFrom methods new
 

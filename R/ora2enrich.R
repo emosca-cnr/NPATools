@@ -14,7 +14,7 @@
 #' @param min_size minimum gene set size
 #' @param max_size maximum gene set size
 #' @export
-#' @importClassesFrom DOSE enrichResult
+# #' @importClassesFrom DOSE enrichResult
 #' @importFrom qvalue qvalue
 #' @importFrom methods new
 

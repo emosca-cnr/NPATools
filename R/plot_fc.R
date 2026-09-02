@@ -20,7 +20,7 @@ plot_fc <- function(topNetworks = NULL, labelBy = NULL, hCut = NULL, useP = FALS
     vlab <- rep("", vcount(topNetworks))
   }
   
-  plot_data <- data.frame(P=V(topNetworks)$P, z=V(topNetworks)$wmd_score, label=vlab)
+  plot_data <- data.frame(P=V(topNetworks)$P, z=V(topNetworks)$z, label=vlab)
   
   maxZscore <- max(plot_data$z)
   minZscore <- min(plot_data$z)

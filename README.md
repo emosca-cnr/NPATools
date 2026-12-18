@@ -27,3 +27,5 @@ if (!requireNamespace("pak", quietly = TRUE)) {
 pak::pkg_install("emosca-cnr/NPATools")
 library(NPATools)
 ```
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25386553.svg)](https://doi.org/10.5281/zenodo.25386553)

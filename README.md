@@ -18,7 +18,7 @@ The package provides a gene-level human interactome derived from STRING v12 (htt
  
 ## Installation
 
-NPATools and its dependencies can be installed using (pak)[https://CRAN.R-project.org/package=pak ], which handles CRAN, Bioconductor, and GitHub packages in a single step:
+NPATools and its dependencies can be installed using [pak](https://CRAN.R-project.org/package=pak), which handles CRAN, Bioconductor, and GitHub packages in a single step:
 
 ```{r, include=TRUE, eval=FALSE}
 if (!requireNamespace("pak", quietly = TRUE)) {

@@ -7,5 +7,5 @@ bibentry(
   year     = "2026",
   note     = "R package version 1.4",
   url      = "https://github.com/emosca-cnr/NPATools",
-  doi      = "10.5281/zenodo.XXXXXXX"
+  doi      = "10.5281/zenodo.25386553"
 )

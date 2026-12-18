@@ -8,4 +8,4 @@ title: "NPATools: Network and Pathway Analysis Tools"
 version: 1.4
 url: "https://github.com/emosca-cnr/NPATools"
 repository-code: "https://github.com/emosca-cnr/NPATools"
-license: GPL-3
+license: GPL-3.0-or-later

@@ -5,13 +5,12 @@
 #' @param min_size minimum gene set size
 #' @param max_size maximum gene set size
 #' @param decreasing TRUE/FALSE vector that specifies whether to order each column of rl decreasingly or not; must be of length equal to `ncol(rl)`. If NULL, all #' @export
-# #' @importClassesFrom DOSE gseaResult
 #' @importFrom qvalue qvalue
 #' @importFrom methods new
 
 gsea2enrich <- function(gsea_res=NULL, rl=NULL, gsl = NULL, min_size=5, max_size=500, decreasing=NULL){
   
-  #from https://rdrr.io/github/GuangchuangYu/DOSE/src/R/gsea.R
+  
   gseaScores <- function(geneList=NULL, geneSet=NULL, exponent=1, fortify=FALSE) {
   
     geneSet <- intersect(geneSet, names(geneList))
@@ -134,6 +133,7 @@ gsea2enrich <- function(gsea_res=NULL, rl=NULL, gsl = NULL, min_size=5, max_size
                  minGSSize = NA,
                  maxGSSize = NA
   )
+  
   #checks
   if(!is.matrix(rl) | !is.numeric(rl)){
     stop("rl must be a numeric matrix")

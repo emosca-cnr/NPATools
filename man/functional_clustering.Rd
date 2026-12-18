@@ -4,19 +4,26 @@
 \alias{functional_clustering}
 \title{Functional clustering}
 \usage{
-functional_clustering(gene_set_list = NULL, max_clusters = 20)
+functional_clustering(
+  gene_set_list = NULL,
+  max_clusters = 20,
+  simil_method = "Simpson"
+)
 }
 \arguments{
 \item{gene_set_list}{named list of gene sets; e.g. names are pathway.}
 
 \item{max_clusters}{maximum number of clusters of pathways.}
+
+\item{simil_method}{method to define the similary of pathways; see ?calc_gs_sim()}
 }
 \value{
-Data frame with
+A list with:
 \itemize{
-\item gene_id
-\item pathway
-\item MP (meta-pathway): cluster of pathways
+\item clust_res, data.frame with the results of clustering
+\item min_sim, selected minimum value of the ovcelap coefficient
+\item em, list with igraph object (pathway similarity graph), modularity, number of communities, average community size, number of communities with less than 2 pathways
+\item MP, data frame with gene_id, pathway and MP (meta-pathway)
 }
 }
 \description{

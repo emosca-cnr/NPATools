@@ -19,20 +19,25 @@ score_networks_summary <- function(net_scores = NULL, LCC=FALSE, minpeakdistance
 	
 	ans <- data.frame(rank=net_scores$rank)
 	
+	net_scores$z[is.nan(net_scores$z)] <- 0
 	ans$z_n <- net_scores$z / max(net_scores$z)
 	
 	if(LCC){
 		
 		ans$X0_n <- net_scores$X0_LCC / max(net_scores$X0_LCC)
+		
+		net_scores$Q_LCC[is.nan(net_scores$Q_LCC)] <- 0
 		ans$Q_n <- net_scores$Q_LCC / max(net_scores$Q_LCC)
 		
 	}else{
 		
 		ans$X0_n <- net_scores$X0_CC / max(net_scores$X0_CC)
+		net_scores$Q_CC[is.nan(net_scores$Q_CC)] <- 0
 		ans$Q_n <- net_scores$Q_CC / max(net_scores$Q_CC)
 		
 	}
 	
+	net_scores$linkers[is.nan(net_scores$linkers)] <- 0
 	ans$not_linkers <- 1 - net_scores$linkers / max(net_scores$linkers)
 	ans$not_linkers[is.nan(ans$not_linkers )] <- 1 #because NaN arises from the absence of linkers
 

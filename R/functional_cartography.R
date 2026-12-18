@@ -8,7 +8,6 @@
 #' @param useP whether to use p or not in the vertical axis
 #' @param hCut value to divide the horizontal axis
 #' @return dataframe with pc, wmz, region, description and role
-#' @importFrom brainGraph part_coeff
 #' @importFrom igraph V get.vertex.attribute
 #' @export
 
@@ -20,9 +19,6 @@ functional_cartography <- function(topNetwork = NULL, labelBy = NULL, useP = FAL
   pc <- part_coeff(topNetwork, V(topNetwork)$comm_id)
   
   # within module z-score
-  #wmZ <-brainGraph::within_module_deg_z_score(topNetwork,
-  #                                              V(topNetwork)$comm_id)
-  
   wmZ <-
     within_module_degree(g = topNetwork,
                          memb = as.numeric(V(topNetwork)$comm_id),

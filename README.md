@@ -16,6 +16,14 @@ The package contains functions to:
  
 The package provides a gene-level human interactome derived from STRING v12 (https://string-db.org).
  
-Documentation: https://emosca-cnr.github.io/NPATools
+## Installation
 
-Source code: https://github.com/emosca-cnr/NPATools
+NPATools and its dependencies can be installed using (pak)[https://CRAN.R-project.org/package=pak ], which handles CRAN, Bioconductor, and GitHub packages in a single step:
+
+```{r, include=TRUE, eval=FALSE}
+if (!requireNamespace("pak", quietly = TRUE)) {
+  install.packages("pak")
+}
+pak::pkg_install("emosca-cnr/NPATools")
+library(NPATools)
+```

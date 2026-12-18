@@ -12,23 +12,32 @@ assess_modularity <- function(g_CC_LCC = NULL, commMethods=c("fastgreedy", "mult
     BPPARAM <- SerialParam()
   }
   
-  top_comm <- bplapply(g_CC_LCC$g_CC, function(g_i) {
-    #print(x)
+ #il problema era legato al modo in cui BiocParallel frammentava e corrompeva i puntatori della memoria C dei grafi di igraph durante il passaggio diretto della lista.
+  #top_comm <- bplapply(g_CC_LCC$g_CC, function(g_i) { #modified due to an issue with bplapply...
+  top_comm <- bplapply(seq_along(g_CC_LCC$g_CC), function(idx){
+    
+    g_i <- g_CC_LCC$g_CC[[idx]]
+    
     comm <- find_communities(g_i, verbose = F, methods = commMethods)
     best <- comm$info
     best <- best[order(-best$modularity, best$n),]
     tmp <- array(c(vcount(g_i), ecount(g_i), best[1, ]))
+    rm(comm, best)
     return(tmp)
   }, BPPARAM = BPPARAM)
   
   top_comm <- do.call(rbind, top_comm)
   
-  top_comm_conn <- bplapply(g_CC_LCC$g_LCC, function(g_i) {
-    #print(x)
+  #top_comm_conn <- bplapply(g_CC_LCC$g_LCC, function(g_i) {
+  top_comm_conn <- bplapply(seq_along(g_CC_LCC$g_LCC), function(idx) {
+    
+    g_i <- g_CC_LCC$g_LCC[[idx]]
+    
     comm <- find_communities(g_i, verbose = F, methods = commMethods)
     best <- comm$info
     best <- best[order(-best$modularity, best$n),]
     tmp <- array(c(vcount(g_i), ecount(g_i), best[1, ]))
+    rm(comm, best)
     return(tmp)
   }, BPPARAM = BPPARAM)
   top_comm_conn <- do.call(rbind, top_comm_conn)
@@ -45,6 +54,12 @@ assess_modularity <- function(g_CC_LCC = NULL, commMethods=c("fastgreedy", "mult
                        Q_LCC = as.numeric(top_comm_conn[, 4]),
                        n_comm_LCC = as.numeric(top_comm_conn[, 5]),
                        stringsAsFactors = F)
+  
+  df.out$Q_CC[!is.finite(df.out$Q_CC)] <- 0
+  df.out$n_comm_CC[!is.finite(df.out$n_comm_CC)] <- 0
+  
+  df.out$Q_LCC[!is.finite(df.out$Q_LCC)] <- 0
+  df.out$n_comm_LCC[!is.finite(df.out$n_comm_LCC)] <- 0
   
   return(df.out)
 }

@@ -1,0 +1,11 @@
+citHeader("To cite mypackage in publications use:")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "NPATools: Network and Pathway Analysis Tools",
+  author   = c(person("Ettore", "Mosca")),
+  year     = "2026",
+  note     = "R package version 1.4",
+  url      = "https://github.com/emosca-cnr/NPATools",
+  doi      = "10.5281/zenodo.XXXXXXX"
+)

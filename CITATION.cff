@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Mosca"
+    given-names: "Ettore"
+    orcid: "https://orcid.org/0000-0002-3102-5150"
+title: "NPATools: Network and Pathway Analysis Tools"
+version: 1.4
+url: "https://github.com/emosca-cnr/NPATools"
+repository-code: "https://github.com/emosca-cnr/NPATools"
+license: GPL-3
